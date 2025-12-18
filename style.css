@@ -1,0 +1,472 @@
+/* Asosiy stillar */
+:root {
+    --primary-color: #008080; /* To'q dengiz yashili / Choy rangi */
+    --secondary-color: #f4f7f6; /* Oq-kulrang fon */
+    --text-color: #333;
+    --border-color: #ddd;
+    --success-color: #28a745; /* Yashil - Foyda */
+    --danger-color: #dc3545; /* Qizil - Xarajat */
+    --net-color: #ffc107; /* Sariq - Sof foyda */
+    --sidebar-width: 250px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Yonga menyu (Sidebar) */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    position: fixed;
+    height: 100%;
+}
+
+.sidebar h2 {
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+.sidebar nav ul {
+    list-style: none;
+}
+
+.sidebar nav ul li a {
+    display: block;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: var(--text-color);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.sidebar nav ul li a i {
+    margin-right: 10px;
+}
+
+.sidebar nav ul li:hover a {
+    background-color: #e0f2f1;
+    color: var(--primary-color);
+}
+
+.sidebar nav ul li.active a {
+    background-color: var(--primary-color);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Asosiy kontent */
+.main-content {
+    margin-left: var(--sidebar-width);
+    flex-grow: 1;
+    padding: 30px;
+}
+
+.content-section {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+.content-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+/* Karta stillari */
+.summary-cards {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    flex: 1;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.card h3 i {
+    margin-right: 8px;
+}
+
+.card p {
+    font-size: 2.2rem;
+    font-weight: 800;
+}
+
+.income-card p { color: var(--success-color); }
+.expense-card p { color: var(--danger-color); }
+.net-card p { color: var(--net-color); }
+
+/* Tugmalar (Buttons) */
+.quick-actions {
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background-color 0.3s, opacity 0.3s;
+    font-weight: 600;
+}
+
+.btn-add-income {
+    background-color: var(--success-color);
+    color: #fff;
+}
+
+.btn-add-expense {
+    background-color: var(--danger-color);
+    color: #fff;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn-submit {
+    background-color: var(--primary-color);
+    color: #fff;
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px 0;
+}
+
+/* Tranzaksiyalar jadvali */
+h2 {
+    margin-top: 40px;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.transactions-list-container {
+    overflow-x: auto;
+}
+
+.transactions-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.transactions-table th, .transactions-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.transactions-table th {
+    background-color: var(--primary-color);
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.transactions-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Modal (Oynacha) stillari */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 10; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.4); 
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto; 
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 450px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Forma stillari */
+#transactionForm label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #555;
+}
+
+#transactionForm input[type="number"],
+#transactionForm input[type="text"],
+#transactionForm select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1rem;
+}
+/* style.css faylida o'zgarish (eng oxiriga qo'shing) */
+
+/* Filtrlash nazorati stillari */
+.filter-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding: 15px;
+    background-color: #e0f7fa; /* Och-moviy rang */
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.filter-controls select,
+.filter-controls input[type="date"] {
+    padding: 10px;
+    border: 1px solid #b2dfdb;
+    border-radius: 5px;
+    font-size: 1rem;
+    flex-grow: 1;
+    max-width: 200px;
+}
+
+.btn-filter {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.btn-clear {
+    background-color: #9e9e9e; /* Kulrang */
+    color: #fff;
+}
+
+/* Katta jadval stilidagi o'zgarish (pastdagi jadvaldan farqlanishi uchun) */
+.transactions-list-container.full-list {
+    margin-top: 10px;
+}
+
+/* O'chirish tugmasi */
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--danger-color);
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: color 0.2s;
+}
+
+.delete-btn:hover {
+    color: #ff0000;
+}
+/* style.css faylida o'zgarish (eng oxiriga qo'shing) */
+
+/* Hisobotlar boshqaruvi */
+.report-controls {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 15px;
+    background-color: #f0f4f7; /* Och kulrang fon */
+    border-radius: 8px;
+}
+
+.report-controls label {
+    font-weight: 600;
+}
+
+.report-controls select {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.btn-export {
+    background-color: #17a2b8; /* Ko'k rang */
+    color: #fff;
+}
+
+/* Grafiklar joylashuvi */
+.report-charts {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap; /* Kichik ekranlar uchun o'rash */
+}
+
+.chart-container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    min-height: 350px;
+}
+
+.chart-container h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+/* Kenglikni sozlash */
+.line-chart-container {
+    flex: 2; /* Kattaroq joy egallashi uchun */
+    min-width: 500px;
+}
+
+.pie-chart-container {
+    flex: 1; /* Kichikroq joy egallashi uchun */
+    max-width: 400px;
+}
+/* style.css faylida o'zgarish (eng oxiriga qo'shing) */
+
+/* Sozlamalar kartalari stili */
+.settings-card {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+    max-width: 600px;
+}
+
+.settings-card h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+    font-size: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Toifalar ro'yxati */
+.category-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.category-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.category-list li:last-child {
+    border-bottom: none;
+}
+
+.category-name {
+    font-weight: 500;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: var(--danger-color);
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: color 0.2s;
+}
+
+.remove-btn:hover {
+    color: #ff0000;
+}
+
+/* Yangi toifa qo'shish formasi */
+.add-category-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.add-category-form input[type="text"] {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.btn-add {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 10px 15px;
+    white-space: nowrap; /* Matnni bir qatorda saqlash */
+}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choyxona Boshqaruvi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        
+        <aside class="sidebar">
+            <h2>🍵 Choyxona.uz</h2>
+            <nav>
+    <ul>
+        <li class="active"><a href="#" onclick="showSection('dashboard')"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+
+        <li><a href="#" onclick="showSection('transactions')"><i class="fas fa-list-ul"></i> Kirim/Chiqim</a></li>
+        <li><a href="#" onclick="showSection('reports')"><i class="fas fa-file-invoice-dollar"></i> Hisobotlar</a></li>
+        <li><a href="#" onclick="showSection('settings')"><i class="fas fa-cog"></i> Sozlamalar</a></li>
+    </ul>
+</nav>
+        </aside>
+
+        <main class="main-content">
+            
+            <section id="dashboard" class="content-section active">
+                <h1>📊 Bosh Sahifa (Dashboard)</h1>
+
+                <div class="summary-cards">
+                    <div class="card income-card">
+                        <h3><i class="fas fa-arrow-up"></i> Umumiy Daromad</h3>
+                        <p id="total-income">0 so'm</p>
+                    </div>
+                    <div class="card expense-card">
+                        <h3><i class="fas fa-arrow-down"></i> Umumiy Xarajat</h3>
+                        <p id="total-expense">0 so'm</p>
+                    </div>
+                    <div class="card net-card">
+                        <h3><i class="fas fa-balance-scale"></i> Sof Foyda</h3>
+                        <p id="net-profit">0 so'm</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="btn btn-add-income" onclick="showTransactionModal('income')"><i class="fas fa-plus-circle"></i> Daromad Kiritish</button>
+                    <button class="btn btn-add-expense" onclick="showTransactionModal('expense')"><i class="fas fa-minus-circle"></i> Xarajat Kiritish</button>
+                </div>
+            
+                <h2>So'nggi Kirim/Chiqimlar</h2>
+                <div class="transactions-list-container">
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Sana</th>
+                                <th>Turi</th>
+                                <th>Izoh</th>
+                                <th>Summa</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactions-body">
+                            <tr><td colspan="4" style="text-align: center;">Hozircha tranzaksiya yo'q.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <section id="transactions" class="content-section">
+    <h1>📝 Kirim/Chiqimlar Ro'yxati</h1>
+
+    <div class="filter-controls">
+        <select id="filter-type">
+            <option value="all">Barcha Turlar</option>
+            <option value="income">Faqat Daromad</option>
+            <option value="expense">Faqat Xarajat</option>
+        </select>
+        <input type="date" id="filter-date-from">
+        <input type="date" id="filter-date-to">
+        <button class="btn btn-filter" onclick="filterTransactions()"><i class="fas fa-filter"></i> Filtr</button>
+        <button class="btn btn-clear" onclick="clearFilters()"><i class="fas fa-times"></i> Tozalash</button>
+    </div>
+
+    <div class="transactions-list-container full-list">
+        <table class="transactions-table">
+            <thead>
+                <tr>
+                    <th>Sana</th>
+                    <th>Turi</th>
+                    <th>Toifa</th>
+                    <th>Izoh</th>
+                    <th>Summa</th>
+                    <th><i class="fas fa-trash"></i></th> </tr>
+            </thead>
+            <tbody id="all-transactions-body">
+                </tbody>
+        </table>
+        <p id="no-transactions-message" style="text-align: center; padding: 20px; display: none;">Tanlangan filtrlar bo'yicha tranzaksiya topilmadi.</p>
+    </div>
+
+</section>
+            <section id="reports" class="content-section">
+    <h1>📈 Hisobotlar</h1>
+    
+    <div class="report-controls">
+        <label for="report-period">Davrni tanlang:</label>
+        <select id="report-period" onchange="generateReports()">
+            <option value="current_month">Joriy Oy</option>
+            <option value="last_30_days">So'nggi 30 kun</option>
+            <option value="current_year">Joriy Yil</option>
+            <option value="all">Barcha Davr</option>
+        </select>
+        <button class="btn btn-export"><i class="fas fa-download"></i> PDF yuklab olish (demo)</button>
+    </div>
+
+    <div class="report-charts">
+        <div class="chart-container line-chart-container">
+            <h2>Daromad va Xarajatlar Trendi</h2>
+            <canvas id="profitExpenseChart"></canvas>
+        </div>
+
+        <div class="chart-container pie-chart-container">
+            <h2>Xarajatlar Toifalar Bo'yicha Taqsimoti</h2>
+            <canvas id="expenseCategoryChart"></canvas>
+        </div>
+    </div>
+
+</section>
+            <section id="settings" class="content-section">
+    <h1>⚙️ Sozlamalar</h1>
+
+    <div class="settings-card category-card">
+        <h2>💰 Daromad Toifalari</h2>
+        <div class="category-list-container">
+            <ul id="income-categories-list" class="category-list">
+                </ul>
+        </div>
+        <div class="add-category-form">
+            <input type="text" id="new-income-category" placeholder="Yangi daromad toifasi nomi">
+            <button class="btn btn-add" onclick="addCategory('income')"><i class="fas fa-plus"></i> Qo'shish</button>
+        </div>
+    </div>
+
+    <div class="settings-card category-card">
+        <h2>💸 Xarajat Toifalari</h2>
+        <div class="category-list-container">
+            <ul id="expense-categories-list" class="category-list">
+                </ul>
+        </div>
+        <div class="add-category-form">
+            <input type="text" id="new-expense-category" placeholder="Yangi xarajat toifasi nomi">
+            <button class="btn btn-add" onclick="addCategory('expense')"><i class="fas fa-plus"></i> Qo'shish</button>
+        </div>
+    </div>
+</section>
+        
+        </main>
+    </div>
+
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title">Yangi Tranzaksiya</h2>
+            <form id="transactionForm">
+                <input type="hidden" id="transaction-type" name="type">
+
+                <label for="amount">Summa (so'm):</label>
+                <input type="number" id="amount" name="amount" required min="100">
+
+                <label for="category">Toifa:</label>
+                <select id="category" name="category" required>
+                    </select>
+
+                <label for="description">Izoh (ixtiyoriy):</label>
+                <input type="text" id="description" name="description">
+
+                <button type="submit" class="btn btn-submit">Saqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
